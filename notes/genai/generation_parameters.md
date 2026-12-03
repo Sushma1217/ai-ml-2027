@@ -9,11 +9,14 @@
    it limits the lenght of the guranteed reponse.
 
 4. Does increasing the token limit guarantee a longer response?
-   not exactly
+   Not guaranteed; it sets the maximum allowed output
 
 5. What is the difference between prompt instructions and generation parameters?
    prompt instrcutions - giving a clear instruction about our question or ask to the model,well constrcuted, adding examples prompts can generate the better reponse.
    generation parameters - its about handling the controlling or managing the reponse that mmodel generates.
+
+   Prompt instructions manage the question They guide what and how the model should answer
+   Generation parameters control the response They control aspects of the generation process
 
 # interview
 
