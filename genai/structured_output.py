@@ -107,7 +107,7 @@ def validate_request(data):
  for field in required_fields:
     if field not in data:
        raise ValueError(f"missing field:{field}")
- if not isinstance(data["requires_confirmation0"],bool):
+ if not isinstance(data["requires_confirmation"],bool):
     raise ValueError("requires_confirmation must be a boolean")
  return data
 
@@ -156,3 +156,4 @@ for user_request in requests:
    result = extract_request(user_request)
    data = json.loads(result)
    print(user_request) #throwing error= its displaying as none
+   print("Response:", data)

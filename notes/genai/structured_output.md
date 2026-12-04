@@ -7,7 +7,7 @@ It enables constrained generation for supported models. The model is constrained
 Cover these concepts in your own words:
 
 1. What is JSON and why do LLM applications use it?
-   JSON - represents the response into object with key value relationshiop. its used in real life.
+   JSON is a language-independent data format used to exchange structured information between applications. It represents data using key-value pairs, arrays and nested objects.
 
 2. Difference between JSON text and a Python dictionary.
    JSON text is a standardized, language-independent string format used for storing and exchanging data, whereas a Python dictionary is an in-memory data structure native to Python for manipulating key-value pairs.
