@@ -25,7 +25,7 @@ print(embeddings.shape) #(3, 384)
 # embeddings contains one vector for each sentence.
 # embeddings.shape tells you the dimensions of the resulting array.
 
-#################similarit###########
+################## Calculate similarity between sentences###########
 similarity_matrix = cosine_similarity(embeddings)
 print(similarity_matrix)
 #[[ 1.          0.6244978  -0.08476432]
@@ -46,9 +46,9 @@ documents = [
 # A user asks:
 query = "I cannot log into my account. How do I recover it?"
 
-document_embedding = model.encode(documents,convert_to_numpy=True)
+document_embeddings = model.encode(documents,convert_to_numpy=True)
 query_embedding = model.encode([query],convert_to_numpy=True)
-similarity_scores = cosine_similarity(query_embedding,document_embedding)[0]
+similarity_scores = cosine_similarity(query_embedding,document_embeddings)[0]
 for document, score in zip(documents,similarity_scores):
     print(f"Score: {score:.4f}")
     print(document)
