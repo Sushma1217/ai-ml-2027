@@ -4,7 +4,7 @@ refer my notes for the explanation
    it is about breaking the text in the doucment into the smaller pieces for better processing as we can avoid embedding on one large document as one vector, we can send relevant pieces to llm instead of entire doc.
 
 2. Why shouldn't we embed an entire large document as one vector?
-   it can cause context issue,
+   a large document may contain many unrelated topics, so one vector can represent those topics too broadly and make retrieval less precise. Some embedding models also have input-length limits.
 
 3. What is chunk size?
    its the size of the text that each chunk contains
@@ -13,7 +13,7 @@ refer my notes for the explanation
    how much text is repeated bewtween consequtieve chunks, its done to retain the context between the sentences.
 
 5. What happens when chunk size is too small?
-   text broken into more peices and makes retrieval more focused.
+   Smaller chunks can improve retrieval precision, but they may lose surrounding context and split related information across multiple chunks.
 
 6. What happens when chunk size is too large?
    more context is retained and less pieces.
@@ -21,6 +21,10 @@ refer my notes for the explanation
 7. Difference between fixed-size and recursive chunking.
    foxed- size- text broken into the fied number of chunks
    recursive cunking is about chunking first the paragraphs, then sentences, then words.
+
+   better
+   Fixed-size chunking splits text according to a configured size.
+   Recursive chunking tries larger structural boundaries, such as paragraphs, before falling back to sentences and smaller units.
 
 8. Why do we generate embeddings for individual chunks?
    so each vector represents single, focused idea rather than a diluted avg of entire document
