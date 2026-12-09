@@ -63,7 +63,7 @@ documents = [
 ]
 
 ##############Now split these documents:##################
-spiltter = RecursiveCharacterTextSplitter(chunk_size = 150,chunk_overlap=20,add_start_index=True)
+splitter = RecursiveCharacterTextSplitter(chunk_size = 150,chunk_overlap=20,add_start_index=True)
 split_documents = splitter.split_documents(documents)
 for index, chunk in enumerate(split_documents):
     print(f"\nChunk {index + 1}")
