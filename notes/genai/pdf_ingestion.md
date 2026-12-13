@@ -4,13 +4,13 @@ A PDF reader gives you extracted text. A LangChain Document gives that text a st
 - metadata: source filename, page number and other useful information.
 
 1. What is PDF ingestion?
-   pdf ingestion is the end to end process of collecting pdf files, extracting their text, data and formatting it.
+   pdf ingestion is the end to end process of collecting pdf files, extracting their text, data and formatting it.Include conversion into Documents, chunking, and preparation for retrieval.
 
 2. What does PdfReader do?
    pdf opens the pdf
 
 3. Why do we extract text page by page?
-   because the whole pdf contains many pages which might consume more space and makes ineffieciency so extracting text page by page gives clear details on the source, page number like where the text is belongs to etc
+   Page-by-page extraction is especially useful for preserving page references and identifying where retrieved information originated
 
 4. What is the difference between a PDF page and a LangChain Document?
    pdf page- the text, data input basically
@@ -24,7 +24,7 @@ A PDF reader gives you extracted text. A LangChain Document gives that text a st
    We split PDF pages into smaller chunks before generating embeddings because embedding models have strict token limits and perform best on focused, single-topic text.
 
 8. How do we connect an embedding back to its original PDF page?
-   using metadata
+   using metadata, The embedding at index i corresponds to chunk i. That chunk retains metadata containing its original PDF filename and page number."
 
 #interview questions
 

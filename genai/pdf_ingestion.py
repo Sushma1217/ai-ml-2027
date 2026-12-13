@@ -32,7 +32,7 @@ for page_number, page in enumerate(reader.pages, start=1):
  if not text or not text.strip():
   print(f"Skipping page {page_number}: no extractable text")
   continue
- document = Document(page_content =text,metadat={"source":pdf_name,"page":page_number,"total_pages":len(reader.pages)})
+ document = Document(page_content =text,metadata={"source":pdf_name,"page":page_number,"total_pages":len(reader.pages)})
  documents.append(document)
  print("\nDocuments created:", len(documents))
 for document in documents:
@@ -55,10 +55,14 @@ for index,chunk in enumerate(chunks):
 from sentence_transformers import SentenceTransformer
 model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 
-chunk_texts = [chunk.page_contents for chunk in chunks]
+chunk_texts = [chunk.page_content for chunk in chunks]
 chunk_embeddings = model.encode(chunk_texts)
 print("\nTotal chunks:", len(chunks))
 print("Embedding shape:", chunk_embeddings.shape)
 
 print("\nFirst chunk metadata:")
-print(chunks[0].metadata)
+if chunks:
+    print("\nFirst chunk metadata:")
+    print(chunks[0].metadata)
+else:
+    print("No chunks were created.")
