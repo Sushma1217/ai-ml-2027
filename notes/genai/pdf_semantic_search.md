@@ -8,10 +8,10 @@
    a metrich of finding the similary between two vectors by checking the angle between them.
 
 4. Why do we convert the user question into an embedding?
-   by chunking and using similary metrics.
+   To represent the question as a vector in the same embedding space as the document chunks, so we can compare their meaning.
 
 5. How do we compare one query embedding against multiple chunk embeddings?
-   by measuring the angle between them using similarity metrics
+   Calculate cosine similarity between the query vector and each chunk vector, then rank the chunks by score.
 
 6. What does argsort()[::-1][:top_k] do?
    argsort()- sorts the indices in ascending order.

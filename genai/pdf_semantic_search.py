@@ -22,7 +22,7 @@ for page_number, page in enumerate(reader.pages, start=1):
      continue
     documents.append(Document(page_content=text,metadata={  "source": pdf_name,
                 "page": page_number}))
-    print("Documents created:", len(documents))
+print("Documents created:", len(documents))
 
 ##############Generate embeddings and search##############
 # 3. Split documents into chunks
@@ -35,7 +35,7 @@ print("Total chunks:", len(chunks))
 ## 4. Generate embeddings for chunks
 model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 chunk_texts = [chunk.page_content for chunk in chunks]
-chunk_embeddings= model.encode(chunk_texts)
+chunk_embeddings = model.encode(chunk_texts)
 print("Chunk embedding shape:", chunk_embeddings.shape)
 
 #######TYPE YOURSELF — Convert a question into an embedding
@@ -53,7 +53,7 @@ print("Query embedding shape:", query_embedding.shape)
 
 ######Calculate similarity
 # 7. Compare query against all chunk embeddings
-similarity_scores = cosine_similarity(query_embedding,chunk_embeddings)[0]
+similarity_scores = cosine_similarity(query_embedding , chunk_embeddings)[0]
 print("\nSimilarity scores:")
 for index, score in enumerate(similarity_scores):
      print(f"Chunk {index + 1}: {score:.4f}")
