@@ -66,3 +66,18 @@ Persistence means that data remains available even after the Python program stop
 16. Why should the embedding model remain consistent between indexing and querying?
     MODEL ANSWER
     The document and query vectors must be generated in a compatible vector space. Changing the model can make comparisons invalid or unreliable.
+
+    Better explanation
+    Vector database :
+    Stores vectors alongside their corresponding text and metadata for similarity-based retrieval.
+    ChromaDB :
+    A vector database that supports storing and searching embeddings.
+    Collection :
+    A named group of records containing documents, embeddings and metadata.
+    Embedding function Converts document text and queries into compatible numerical vectors.
+    add_documents() :
+    Generates embeddings for Documents and stores their text, vectors and metadata.
+    similarity_search() :
+    Performs vector retrieval through the database instead of requiring you to calculate and rank similarities manually.
+    Cosine similarity vs distance :
+    Similarity is higher when vectors are closer in direction; cosine distance is lower when vectors are closer.
