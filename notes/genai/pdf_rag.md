@@ -2,14 +2,14 @@
    its a architecire that retrieves the relevant information and feed that to llm for response generation
 
 2. Why do we need RAG when we already have an LLM?
-   llm knows only what it leanred during training, it lacks to access the live data, company files etc so RAG solves this real time fetaching the data.
+   RAG connects an LLM to external knowledge sources, including internal documents and updated information.
 
 3. What is the difference between retrieval and generation?
    retrieval- finding the relevant information from the source
    generation- givng the retreived infomation to the llm for response generation
 
 4. What is context in RAG?
-   the addional relevant infomation pulled from the document.
+   it is a Retrieved information supplied to the LLM alongside the user's question.
 
 5. What does grounding mean?
    it means instrucing the llm to base its answer on the supplied info rather than inventing facts.
@@ -24,7 +24,7 @@
    The document does not contain any information about the query.
 
 9. What is the responsibility of ChromaDB?
-   stores the chunks and indexing and emedding.
+   Stores document chunks, their embeddings and metadata, and supports similarity-based retrieval.
 
 10. What is the responsibility of Groq?
-    Groq's main job is to run finished AI models very fast—a step called inference
+    Groq provides infrastructure for running LLM inference. The selected LLM generates the response.

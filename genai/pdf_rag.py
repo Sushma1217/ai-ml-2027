@@ -19,7 +19,12 @@ print("Stored records:", vector_store._collection.count())
 
 
 #Initialize Groq
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+api_key = os.getenv("GROQ_API_KEY")
+
+if not api_key:
+    raise ValueError("GROQ_API_KEY is missing. Check your .env file.")
+
+client = Groq(api_key=api_key)
 MODEL = "openai/gpt-oss-20b"
 
 # Step 4: Retrieve relevant chunks
@@ -69,14 +74,26 @@ Rules:
 response = client.chat.completions.create(
     model=MODEL,
     messages=[{"role":"system", "content": system_prompt},
-              {"role":"user","content":f"""
-                Context:{context} Question:
-                {query}
-                """}],
+              {
+    "role": "user",
+    "content": f"""
+Retrieved context:
+{context}
+
+User question:
+{query}
+
+Answer using only the retrieved context.
+"""
+}],
     temperature=0.2,
     max_completion_tokens=500
 )
 answer = response.choices[0].message.content
+if not answer:
+    print("The model returned an empty response.")
+else:
+    print(answer)
 print("\nQuestion:")
 print(query)
 
