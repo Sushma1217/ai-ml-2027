@@ -126,7 +126,7 @@ print(answer)
 
 # Step 4: Display verified source references
 print("\nSource references:")
-for source_ids, details in source_map.items():
+for source_id, details in source_map.items():
     print(
         f"[{source_id}] "
         f"{details['source']} - "
