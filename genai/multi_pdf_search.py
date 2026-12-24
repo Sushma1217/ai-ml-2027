@@ -27,6 +27,7 @@ results = vector_store.similarity_search_with_score(
 
 if not results:
     print("No relevant documents found.")
+    raise SystemExit #this line to stop the further execution when the result empty
 
 for rank, (document, distance) in enumerate(results, start=1):
     print(f"\nResult {rank}")
