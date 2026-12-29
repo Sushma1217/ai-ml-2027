@@ -7,7 +7,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Document Q&A API",description="Ask questions about uploaded PDF documents",version="1.0")
 
-class QuestionRequests(BaseModel):
+class QuestionRequest(BaseModel):
     question: str = Field(min_length=3,max_length=500)
     @field_validator("question")
     @classmethod
@@ -23,7 +23,7 @@ def health_check():
     return {"status":"healthy"}
 
 @app.post("/ask")
-def ask(request:QuestionRequests):
+def ask(request:QuestionRequest):
     try:
      result = ask_question(request.question)
      return result
@@ -75,7 +75,7 @@ response = requests.post(
 )
 
 print("Status:", response.status_code)
-print("Response:", response.json())
+print("Response", response.json())
 
 ###############test api########
 url = "http://127.0.0.1:8000/ask"
@@ -88,8 +88,8 @@ response = requests.post(
 print(response.status_code, response.json())
 
 ## Empty question
-reponse = requests.post(url,json={"question":""})
-print("error for empty", response.status_code, response.json())
+response = requests.post(url, json={"question": ""})
+print("Empty question:", response.status_code, response.json())
 
 # 5. Question longer than 500 characters
 response = requests.post(
