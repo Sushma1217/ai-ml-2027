@@ -1,21 +1,37 @@
 from fastapi import FastAPI 
-from pydantic import BaseModel, Field
-
+from pydantic import BaseModel, Field, field_validator
+import logging
+from fastapi import HTTPException
 from genai.rag_service import ask_question
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Document Q&A API",description="Ask questions about uploaded PDF documents",version="1.0")
 
 class QuestionRequests(BaseModel):
     question: str = Field(min_length=3,max_length=500)
+    @field_validator("question")
+    @classmethod
+    def validate_question(cls,value):
+        value = value.strip()
+        if not value:
+            raise ValueError("Question cannot be empty.")
+        return value 
+
 
 @app.get("/health")
-def health_checl():
+def health_check():
     return {"status":"healthy"}
 
 @app.post("/ask")
 def ask(request:QuestionRequests):
-    result = ask_question(request.question)
-    return result
+    try:
+     result = ask_question(request.question)
+     return result
+    except Exception:
+        logger.exception("RAG request failed")
+
+        raise HTTPException(status_code =500,detail="The document Q&A service is temporarily unavailable.")
+    
 
 # A. Creating the FastAPI application - app = FastAPI()
 # B. Defining the request structure - 
@@ -60,3 +76,24 @@ response = requests.post(
 
 print("Status:", response.status_code)
 print("Response:", response.json())
+
+###############test api########
+url = "http://127.0.0.1:8000/ask"
+
+# 1. Valid question
+response = requests.post(
+    url,
+    json={"question": "Who approves annual leave?"}
+)
+print(response.status_code, response.json())
+
+## Empty question
+reponse = requests.post(url,json={"question":""})
+print("error for empty", response.status_code, response.json())
+
+# 5. Question longer than 500 characters
+response = requests.post(
+    url,
+    json={"question": "a" * 501}
+)
+print(response.status_code, response.json())
