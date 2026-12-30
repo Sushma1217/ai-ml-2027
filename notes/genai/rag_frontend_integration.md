@@ -29,3 +29,23 @@ CORS controls whether a browser allows a frontend from one origin to access a ba
 5. Groq generates the answer.
 6. FastAPI returns the answer and sources.
 7. React displays the result.
+
+# Interview practice — practical scenarios
+
+1. Your React application shows a CORS error. How would you investigate?
+
+Sample answer:
+
+"I would check whether the frontend address is allowed in the FastAPI CORS configuration. I would also check whether the request method and headers are allowed."
+
+2. The API returns an answer, but React doesn't display it. What would you check?
+
+Sample answer:
+
+"I would inspect the API response in the browser's Network tab. Then I would verify that the response fields match what my React component is reading."
+
+3. A user clicks Ask multiple times while the previous request is running. How would you handle it?
+
+Sample answer:
+
+"I would disable the Ask button while the request is running. This prevents duplicate requests and gives the user feedback."
