@@ -3,9 +3,19 @@ from pydantic import BaseModel, Field, field_validator
 import logging
 from fastapi import HTTPException
 from genai.rag_service import ask_question
+from fastapi.middleware.cors import CORSMiddleware
+
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Document Q&A API",description="Ask questions about uploaded PDF documents",version="1.0")
+
+app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173"], allow_credentials=True, allow_methods=["GET","POST"],allow_headers=["Content-Type"])
+
+# Setting	Purpose
+# allow_origins	Allows your local React application
+# allow_credentials	Allows browser credentials when required
+# allow_methods	Allows GET and POST requests
+# allow_headers	Allows the Content-Type header
 
 class QuestionRequest(BaseModel):
     question: str = Field(min_length=3,max_length=500)
